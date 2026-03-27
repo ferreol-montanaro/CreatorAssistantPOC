@@ -1,0 +1,105 @@
+/* ── Call a Meeting tab ──────────────────────────────────────────────────── */
+
+#tab-meeting {
+  overflow: hidden;
+  background: var(--bg, #0f1117);
+}
+
+/* ── Messages area ───────────────────────────────────────────────────────── */
+
+#meeting-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meeting-bubble {
+  max-width: 80%;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.meeting-bubble.user {
+  background: var(--accent, #6366f1);
+  color: #fff;
+  align-self: flex-end;
+  border-radius: 8px 8px 2px 8px;
+}
+
+.meeting-bubble-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-self: flex-start;
+  max-width: 85%;
+}
+
+.meeting-agent-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-left: 4px;
+}
+
+.meeting-bubble.agent {
+  background: var(--bg3, #1e2636);
+  color: var(--text, #e2e8f0);
+  border: 1px solid var(--border, #2a3345);
+  border-left-width: 3px;
+  border-radius: 2px 8px 8px 8px;
+  align-self: flex-start;
+}
+
+.meeting-system {
+  align-self: center;
+  font-size: 11px;
+  color: var(--text-dim, #64748b);
+  font-style: italic;
+  padding: 3px 8px;
+}
+
+/* ── Input area ──────────────────────────────────────────────────────────── */
+
+#meeting-input-area {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border, #2a3345);
+  flex-shrink: 0;
+  background: var(--bg2, #161b27);
+}
+
+#meeting-input {
+  flex: 1;
+  background: var(--bg3, #1e2636);
+  border: 1px solid var(--border, #2a3345);
+  border-radius: 6px;
+  color: var(--text, #e2e8f0);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+  resize: none;
+  min-height: 32px;
+}
+#meeting-input:focus { outline: none; border-color: var(--accent, #6366f1); }
+#meeting-input:disabled { opacity: 0.5; }
+
+#btn-meeting-send {
+  background: var(--accent, #6366f1);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#btn-meeting-send:hover { background: var(--accent-hover, #818cf8); }
+#btn-meeting-send:disabled { opacity: 0.5; cursor: not-allowed; }

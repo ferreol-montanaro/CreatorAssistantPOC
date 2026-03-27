@@ -1,0 +1,36 @@
+llm:
+  primary:
+    provider: ollama
+    model: qwen3.5:9b
+    base_url: http://192.168.1.2:11434
+    temperature: 0.7
+    max_tokens: 2048
+  secondary:
+    provider: anthropic
+    model: claude-sonnet-4-6
+    api_key: ""
+    temperature: 0.5
+    max_tokens: 4096
+  routing:
+    use_secondary_for:
+      - final_plan_generation
+      - complex_tech_research
+
+github:
+  token: ""
+  default_visibility: private
+  auto_push_on_complete: true
+
+app:
+  port: 8000
+  host: 127.0.0.1
+  db_path: backend/data/forge.db
+
+team:
+  workspace_dir: workspaces
+  # Manager: uses secondary (Claude) if api_key set, else ollama-remote
+  manager_provider: ""         # leave blank = auto
+  manager_model: ""            # leave blank = auto
+  # Workers: chercheur, architecte, développeur, reviewer
+  worker_provider: ollama-remote
+  worker_model: qwen2.5-coder:32b

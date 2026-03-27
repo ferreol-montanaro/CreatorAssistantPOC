@@ -1,0 +1,6 @@
+fastapi==0.135.2
+uvicorn==0.42.0
+litellm==1.82.6
+PyYAML==6.0.3
+aiosqlite==0.22.1
+httpx==0.28.1
