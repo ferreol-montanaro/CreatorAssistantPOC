@@ -1,1 +1,9 @@
 workspaces/
+__pycache__/
+*.pyc
+*.pyo
+backend/data/*.db
+*.db
+.env
+venv/
+.venv/
